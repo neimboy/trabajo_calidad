@@ -1,0 +1,41 @@
+# Escribir el contenido del .gitignore
+@'
+# Binarios y ejecutables
+backend/cmd/server/main
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# Dependencias (se descargan con comandos, no se suben)
+node_modules/
+backend/vendor/
+
+# Base de datos y archivos de carga (IMPORTANTE: Mantiene tu data privada)
+data/*.sqlite
+backend/uploads/*
+
+# IDEs y temporales
+.vscode/
+.idea/
+.DS_Store
+.env
+'@ | Out-File -FilePath .gitignore -Encoding utf8
+
+# Escribir un README inicial
+@'
+# Dashboard de Análisis de Datos - SENATI
+
+Sistema de monitoreo de eficiencia para la gestión tutorial de SENATI, enfocado en el análisis de riesgo estudiantil.
+
+## Tecnologías Utilizadas
+- **Backend:** Go (Golang)
+- **Frontend:** Vite + React
+- **Base de Datos:** SQLite
+- **Estilos:** Tailwind CSS
+
+## Configuración del Proyecto
+1. **Backend:** Entrar a `backend/` y ejecutar `go mod tidy`.
+2. **Frontend:** Entrar a `frontend/` y ejecutar `npm install`.
+'@ | Out-File -FilePath README.md -Encoding utf8
